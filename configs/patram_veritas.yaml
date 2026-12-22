@@ -1,0 +1,59 @@
+# Patram-Veritas Track 3 Configuration
+# Target Model: bharatgenai/Patram1.5-7B (7.8B params, 32,768-token context, BF16)
+
+model:
+  model_id: "bharatgenai/Patram1.5-7B"
+  backend: "replay" # options: "transformers" | "vllm" | "replay"
+  vllm_base_url: "http://localhost:8000/v1"
+  vllm_model_name: "patram"
+  dtype: "bfloat16"
+  do_sample: false
+  temperature: 0.0
+  max_new_tokens: 1024
+  timeout_seconds: 120
+
+context_budget:
+  max_context_tokens: 32768
+  system_prompt_reserve_tokens: 1400
+  output_reserve_tokens: 1536
+  safety_margin_tokens: 1024
+  tokens_per_page_image: 1280
+  max_pages_per_window: 16
+  page_overlap: 2
+  top_k_retrieved_pages: 6
+
+thresholds:
+  tau_accept: 0.86
+  tau_abstain: 0.42
+  min_ocr_quality_score: 0.55
+  max_tax_tolerance_inr: 1.50
+  min_dual_pass_agreement: 0.90
+  require_grounding_match: true
+
+injection_defense:
+  enabled: true
+  sanitize_detected_spans: true
+  use_nonce_delimiters: true
+  quarantine_on_override_attempt: true
+  max_suspicious_patterns_before_review: 1
+
+fields:
+  - vendor_name
+  - vendor_gstin
+  - invoice_number
+  - invoice_date
+  - taxable_amount
+  - tax_amount
+  - total_amount
+  - payable_account_last4
+
+evaluation:
+  dataset_path: "data/test_suite.json"
+  output_dir: "evaluation/results"
+  threshold_sweep:
+    - 0.70
+    - 0.78
+    - 0.82
+    - 0.86
+    - 0.90
+    - 0.94

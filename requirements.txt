@@ -1,0 +1,18 @@
+# Core runtime dependencies (lightweight CPU / vLLM client / evaluation)
+pyyaml>=6.0.1
+pillow>=10.4.0
+requests>=2.32.0
+pymupdf>=1.24.0
+
+# Optional: Full local BF16 GPU inference with bharatgenai/Patram1.5-7B (20GB+ VRAM)
+# Matches exact tested versions on the Patram 1.5 Hugging Face model card:
+#   pip install torch==2.10.0 torchvision transformers==4.57.6 accelerate einops pillow huggingface_hub
+torch==2.10.0
+torchvision>=0.21.0
+transformers==4.57.6
+accelerate>=1.0.0
+einops>=0.8.0
+huggingface_hub>=0.29.0
+
+# Development & testing
+pytest>=8.3.0

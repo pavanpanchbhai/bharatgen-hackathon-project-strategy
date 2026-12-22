@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "patram-veritas"
+version = "1.0.0"
+description = "Zero Silent Errors: Trustworthy Extraction, Tri-State Selective Verification (ACCEPT/REVIEW/ABSTAIN) & Indirect Prompt-Injection Defense for BharatGen Patram 1.5 (Track 3)"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Patram-Veritas Team (BharatGen Hackathon 2026)" }
+]
+keywords = ["bharatgen", "patram-1.5", "document-ai", "selective-prediction", "prompt-injection-defense", "gst-invoices"]
+dependencies = [
+    "pyyaml>=6.0.1",
+    "pillow>=10.4.0",
+    "requests>=2.32.0",
+    "pymupdf>=1.24.0",
+]
+
+[project.optional-dependencies]
+gpu = [
+    "torch==2.10.0",
+    "torchvision>=0.21.0",
+    "transformers==4.57.6",
+    "accelerate>=1.0.0",
+    "einops>=0.8.0",
+    "huggingface_hub>=0.29.0",
+]
+dev = [
+    "pytest>=8.3.0",
+    "ruff>=0.6.0",
+    "mypy>=1.11.0",
+]
+
+[project.scripts]
+patram-veritas = "patram_veritas.pipeline:main"
+patram-veritas-eval = "evaluation.run_eval:main"
+
+[tool.setuptools.packages.find]
+where = ["src", "."]
+include = ["patram_veritas*", "evaluation*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+addopts = "-v"
+
+[tool.mypy]
+python_version = "3.11"
+strict = false
+ignore_missing_imports = true
